@@ -1,0 +1,31 @@
+/* Apply background gradient */
+#rightVBox {
+    -fx-background-color: linear-gradient(to bottom, #87CEEB, #00BFFF);
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 10, 0, 0, 4);
+}
+
+/* Style the TableView */
+#cashTableView {
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10;
+}
+
+/* Style the TableColumns */
+.table-column {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment: center;
+    -fx-background-color: #5dade2;
+    -fx-text-fill: white;
+}
+
+/* Table header styling */
+.table-view .column-header-background {
+    -fx-background-color: #34495e;
+}
+
+.table-view .column-header {
+    -fx-text-fill: white;
+}

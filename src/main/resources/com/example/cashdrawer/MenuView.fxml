@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.css.Style?>
+<BorderPane fx:id="mainBorder" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.cashdrawer.MenuController">
+    <top>
+        <HBox fx:id="menuBarContainer">
+            <MenuBar fx:id="menuBar" HBox.hgrow="ALWAYS">
+                <Menu text="File" fx:id="fileMenu">
+                    <MenuItem text="First Option" fx:id="firstOption" onAction="#handleFirstOption" />
+                    <MenuItem text="Refresh Application" fx:id="secondOption" onAction="#handleSecondOption" />
+                </Menu>
+                <Menu text="Employer" fx:id="helpMenu">
+                    <MenuItem text="Add Employer" fx:id="addEmployer" onAction="#handleAddEmployer" />
+                    <MenuItem text="View Employer" fx:id="listEmployer" onAction="#handleOpenEmployerStage" />
+                </Menu>
+                <Menu text="Language">
+                    <MenuItem fx:id="English" onAction="#changeLanguageToEnglish" />
+                    <MenuItem fx:id="Arabic" onAction="#changeLanguageToArabic" />
+                    <MenuItem fx:id="French" onAction="#changeLanguageToFrench" />
+                </Menu>
+                <Menu text="setting">
+                    <MenuItem fx:id="dollarRate" text="change Dollar rate" onAction="#openChangeDollarStage" />
+                </Menu>
+            </MenuBar>
+        </HBox>
+    </top>
+    <center>
+        <VBox fx:id="centerContainer" spacing="10" xmlns:fx="http://javafx.com/fxml">
+            <HBox fx:id="mainHBox" VBox.vgrow="ALWAYS" style="-fx-padding: 20 20 20 20" spacing="20">
+                <VBox fx:id="leftOne"
+                      prefWidth="350"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: linear-gradient(to bottom, #87CEEB, #00BFFF);
+                             -fx-background-radius: 15;
+                             -fx-padding: 15;
+                             -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 10, 0, 0, 4);">
+
+                    <!-- Title Section -->
+                    <HBox fx:id="leftOneHBox" style="-fx-padding: 20 0 20 0" alignment="CENTER">
+                        <ImageView fx:id="iconForMachine" style="-fx-padding: 20 0 20 0"/>
+                        <Text fx:id="miniMarketTitle"
+                              style="-fx-font-weight: bold; -fx-font-size: 22px; -fx-fill: #2c3e50;">
+                            Mini Market Al Sayed
+                        </Text>
+                    </HBox>
+
+                    <!-- Dollar Price Section -->
+                    <HBox style="-fx-padding: 0 0 0 0;">
+                        <HBox fx:id="dollarPriceLayout"
+                              style="-fx-background-radius: 15;
+                                     -fx-background-color: rgba(0, 128, 0, 0.6);
+                                     -fx-padding: 8 15;
+                                     -fx-alignment: center;
+                                     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);">
+                            <Text fx:id="dollarPriceHome"
+                                  style="-fx-font-weight: bold;
+                                         -fx-fill: white;
+                                         -fx-font-size: 20px;"/>
+                        </HBox>
+
+                        <!-- Day Display -->
+                        <VBox style="-fx-padding: 0 0 0 20; -fx-spacing: 10;">
+                            <HBox fx:id="HBoxDayText"
+                                  style="-fx-background-radius: 15;
+                                         -fx-background-color: rgba(0, 128, 0, 0.6);
+                                         -fx-padding: 8 15;
+                                         -fx-alignment: center;">
+                                <Text fx:id="dayText"
+                                      style="-fx-font-weight: bold;
+                                             -fx-fill: white;
+                                             -fx-font-size: 20px;">
+                                    Wednesday
+                                </Text>
+                            </HBox>
+
+                            <HBox fx:id="HBoxDayNumber"
+                                  style="-fx-background-radius: 15;
+                         -fx-background-color: rgba(0, 128, 0, 0.6);
+                         -fx-padding: 8 15;
+                         -fx-alignment: center;">
+                                <Text fx:id="dayNumber"
+                                      style="-fx-font-weight: bold;
+                             -fx-fill: white;
+                             -fx-font-size: 20px;"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Cashed Dollar Display -->
+                    <HBox style="-fx-padding: 20 0 25 5" alignment="CENTER">
+                        <HBox fx:id="cashedDollarPerDay"
+                              style="-fx-background-radius: 15;
+                     -fx-background-color: rgba(0, 128, 0, 0.6);
+                     -fx-padding: 8 15;
+                     -fx-alignment: center;"
+                              maxWidth="100">
+                            <Text fx:id="cashedDollarText"
+                                  style="-fx-font-weight: bold;
+                         -fx-fill: white;
+                         -fx-font-size: 20px;"/>
+                        </HBox>
+                    </HBox>
+
+                    <HBox style="-fx-padding: 0 0 0 0" alignment="CENTER">
+                        <HBox fx:id="cashedDollarPerDayLBP"
+                              style="-fx-background-radius: 15;
+                     -fx-background-color: rgba(0, 128, 0, 0.6);
+                     -fx-padding: 8 30;
+                     -fx-alignment: center;">
+                            <Text fx:id="cashedDollarTextLBP"
+                                  style="-fx-font-weight: bold;
+                         -fx-fill: white;
+                         -fx-font-size: 20px;"/>
+                        </HBox>
+                    </HBox>
+
+                    <VBox alignment="CENTER" spacing="10" style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-padding: 20 0 0 0;">
+                        <VBox alignment="CENTER" spacing="10" style="-fx-background-radius: 15; -fx-border-radius: 15;  -fx-border-width: 2; -fx-padding: 10; -fx-margin:10 0;-fx-background-color: rgba(0, 128, 0, 0.6)">
+
+                            <!-- Title -->
+                            <Text style="-fx-font-weight: bold; -fx-font-size: 20px;-fx-fill: white;">Total for this month</Text>
+
+                            <!-- Table Layout using VBox and HBox -->
+                            <VBox spacing="5" alignment="CENTER" style="-fx-padding: 10 0">
+
+                                <!-- Header Row -->
+                                <HBox spacing="80" alignment="CENTER" style="-fx-border-color: white; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 5;">
+                                    <HBox alignment="CENTER" >
+
+                                        <Text text="LBP" style="-fx-font-weight: bold; -fx-font-size: 16px;-fx-fill: white;"/>
+                                    </HBox>
+                                    <HBox alignment="CENTER" >
+                                        <Text text="USD" style="-fx-font-weight: bold; -fx-font-size: 16px;-fx-fill: white;"/>
+                                    </HBox>
+
+                                </HBox>
+
+                                <!-- Values Row -->
+                                <HBox spacing="20" alignment="CENTER" style="-fx-border-color: white; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 5;">
+                                    <Text fx:id="monthlyLBP" style="-fx-font-size: 16px;-fx-fill: white;">
+
+                                    </Text>
+                                    <Text fx:id="monthlyUSD"  style="-fx-font-size: 16px;-fx-fill: white;">
+
+                                    </Text>
+                                </HBox>
+
+                            </VBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Floating Add Button -->
+                    <VBox VBox.vgrow="ALWAYS" style="-fx-padding: 0;">
+                        <Region VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="10" style="-fx-alignment: center-right; -fx-padding: 5;">
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="+" fx:id="button" onAction="#handleCashEntryAdd"
+                                    style="-fx-background-color: linear-gradient(to right, #4CAF50, #2E7D32);
+                                           -fx-text-fill: white;
+                                           -fx-font-size: 24px;
+                                           -fx-pref-width: 40px;
+                                           -fx-pref-height: 40px;
+                                           -fx-background-radius: 25px;
+                                           -fx-font-weight: bold;
+                                           -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0.5, 2, 2);"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+                <VBox fx:id="rightVBox"
+                      stylesheets="@styles.css"
+                      spacing="10"
+                      VBox.vgrow="ALWAYS"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-radius: 15;
+                             -fx-padding: 15;
+                             -fx-border-radius: 15;">
+
+                    <!-- TableView for Displaying Data -->
+                    <TableView fx:id="cashTableView" VBox.vgrow="ALWAYS">
+                        <columns>
+
+                            <!-- ID Column -->
+                            <TableColumn fx:id="idColumn" text="ID" prefWidth="40"/>
+
+                            <!-- Amount (LBP) Column -->
+                            <TableColumn fx:id="amountLBPColumn" text="Amount (LBP)" prefWidth="120"/>
+
+                            <!-- Amount (USD) Column -->
+                            <TableColumn fx:id="amountUSDColumn" text="Amount (USD)" prefWidth="90"/>
+
+                            <!-- Employer Column -->
+                            <TableColumn fx:id="employerColumn" text="Employer" prefWidth="150"/>
+
+                            <!-- Details Column -->
+                            <TableColumn fx:id="detailsColumn" text="Details" prefWidth="140"/>
+
+                            <!-- Cash Day Column -->
+                            <TableColumn fx:id="cashDayColumn" text="Cash Day" prefWidth="100"/>
+
+                            <!-- Cash Time Column -->
+                            <TableColumn fx:id="cashTimeColumn" text="Cash Time" prefWidth="120"/>
+
+                            <!-- Delete Column -->
+                            <TableColumn fx:id="deleteColumn" text="Delete"/>
+
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.cashdrawer.EmployerListController"
+      spacing="10" style="-fx-background-color: linear-gradient(to bottom, #ecf0f3, #d1d9e6); -fx-padding: 15;-fx-background-radius: 15;">
+
+    <!-- Title Bar -->
+    <StackPane>
+        <HBox alignment="CENTER" spacing="10"
+              style="-fx-padding: 10; -fx-background-color: rgba(255, 255, 255, 0.3); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0.5, 3, 3);">
+            <Label text="Employer List"
+                   style=" -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </HBox>
+    </StackPane>
+
+    <!-- Scrollable List of Employers -->
+    <ScrollPane fx:id="scrollPane" pannable="true" hbarPolicy="NEVER" vbarPolicy="NEVER" fitToWidth="true" style="-fx-background-radius: 15;-fx-padding:5 5 5 5">
+        <VBox fx:id="listContainer" spacing="10" style="-fx-padding: 10;-fx-background-radius: 15;-fx-padding:5;"/>
+    </ScrollPane>
+
+</VBox>

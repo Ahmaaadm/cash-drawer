@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cashdrawer.empoyerController"
+      alignment="TOP_CENTER" spacing="15" style="-fx-padding: 20; -fx-background-color: linear-gradient(to bottom, #ecf0f3, #d1d9e6);">
+
+    <!-- Title Bar -->
+    <HBox alignment="CENTER" style="-fx-padding: 10; -fx-background-color: rgba(255, 255, 255, 0.3); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0.5, 3, 3);">
+        <Label text="Add Employer" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <!-- Employer Input Field -->
+    <HBox spacing="8" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: rgba(255, 255, 255, 0.5); -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0.3, 2, 2);">
+        <ImageView fx:id="icon" fitHeight="20" fitWidth="20"/>
+        <TextField fx:id="employerTextField" promptText="Enter employer name"
+                   style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 14px; -fx-text-fill: #34495e;"/>
+    </HBox>
+
+    <!-- Add Employer Button -->
+    <HBox alignment="CENTER">
+        <Button text="Add Employer" onAction="#handleAddEmployer"
+                style="-fx-background-color: linear-gradient(to bottom, #4CAF50, #388E3C);
+                       -fx-text-fill: white; -fx-font-size: 16; -fx-background-radius: 15;
+                       -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0.5, 2, 2);"/>
+    </HBox>
+
+</VBox>

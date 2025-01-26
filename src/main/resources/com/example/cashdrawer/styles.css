@@ -1,0 +1,72 @@
+/* 🌟 Apply Glassmorphism to the main container */
+#rightVBox {
+    -fx-background-color: rgba(135, 206, 235, 0.4); /* Sky Blue with Transparency */
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: rgba(255, 255, 255, 0.3); /* Subtle Border */
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 5);
+    -fx-backdrop-filter: blur(10px); /* Glass Effect */
+}
+
+/* 🌟 TableView with Neumorphism */
+#cashTableView {
+    -fx-background-color: rgba(255, 255, 255, 0.7); /* Glass effect */
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(0, 0, 0, 0.1);
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 2, 2);
+}
+
+/* 🌟 Table Columns */
+.table-column {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment: center;
+    -fx-background-color: linear-gradient(to right, #5dade2, #2980b9); /* Cool Gradient */
+    -fx-text-fill: white;
+    -fx-border-radius: 8;
+    -fx-padding: 5;
+}
+
+/* 🌟 Table Header Styling */
+.table-view .column-header-background {
+    -fx-background-color: #34495e;
+}
+
+.table-view .column-header {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* 🌟 Table Rows - Hover Effect */
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: rgba(0, 191, 255, 0.3);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* 🌟 Delete Column Button */
+#deleteColumn {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-radius: 5;
+    -fx-padding: 5;
+    -fx-effect: dropshadow(gaussian, rgba(255, 0, 0, 0.4), 10, 0, 0, 3);
+}
+
+/* 🌟 Delete Column Button Hover Effect */
+#deleteColumn:hover {
+    -fx-background-color: #c0392b;
+    -fx-effect: dropshadow(gaussian, rgba(255, 0, 0, 0.6), 15, 0, 0, 5);
+}
