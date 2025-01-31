@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cashdrawer.CashSearch">
+    <HBox spacing="10" padding="10">
+        <!-- Left part: DatePicker and Button -->
+        <VBox spacing="10" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <DatePicker fx:id="datePicker" />
+            <Button text="Load Cash Entries" onAction="#handleLoadCashEntries" />
+        </VBox>
+
+        <!-- Right part: TableView -->
+        <TableView fx:id="tableView" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <TableColumn fx:id="columnCashDay" text="Cash Day" />
+            <TableColumn fx:id="columnCashTime" text="Cash Time" />
+            <TableColumn fx:id="columnEmployer" text="Employer" />
+            <TableColumn fx:id="columnAmountLBP" text="Amount (LBP)" />
+            <TableColumn fx:id="columnAmountUSD" text="Amount (USD)" />
+            <TableColumn fx:id="columnDetails" text="Details" />
+        </TableView>
+    </HBox>
+</VBox>
