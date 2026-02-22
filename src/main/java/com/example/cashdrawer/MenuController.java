@@ -1,32 +1,21 @@
 package com.example.cashdrawer;
 
 import javafx.animation.FadeTransition;
-import javafx.animation.Interpolator;
 import javafx.animation.PauseTransition;
-import javafx.animation.TranslateTransition;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 import java.io.FileInputStream;
@@ -60,12 +49,7 @@ public class MenuController {
 
     @FXML
     private MenuItem secondOption;
-    @FXML
-    private MenuItem English;
-    @FXML
-    private MenuItem Arabic;
-    @FXML
-    private MenuItem French;
+
 
     @FXML
     private Menu fileMenu;
@@ -98,7 +82,7 @@ public class MenuController {
     @FXML
     private TableColumn<CashEntry, Integer> idColumn;
     @FXML
-    private TableColumn<CashEntry, Double> amountLBPColumn;
+    private TableColumn<CashEntry, String> amountLBPColumn;
     @FXML
     private TableColumn<CashEntry, Double> amountUSDColumn;
     @FXML
@@ -111,14 +95,19 @@ public class MenuController {
     private TableColumn<CashEntry, String> cashTimeColumn;
     @FXML private TableColumn<CashEntry, Void> deleteColumn;
     @FXML private VBox rightVBox;
+    @FXML private Button buttonAddEntry;
+    @FXML private VBox lastVboxContainer;
 
     private ResourceBundle resources;
     public void initialize() {
 //        showNotification(mainBorder,"hello",2);
         setData();
-//        rightVBox.getScene().getStylesheets().add(getClass().getResource("/com/example/cashdrawer/styles.css").toExternalForm());
+        Image addEntryIconImage = new Image(getClass().getResource("/com/example/cashdrawer/plus.png").toExternalForm());
+        ImageView imageViewForEntryIcon = new ImageView(addEntryIconImage);
+        imageViewForEntryIcon.setFitWidth(30);
+        imageViewForEntryIcon.setFitHeight(30);
+        buttonAddEntry.setGraphic(imageViewForEntryIcon);
 
-//        monthlyUSD.setText(DatabaseHelper.getTotalCashByMonth(getCurrentMonth()));
         dayText.setText(getCurrentDayName());
         dayNumber.setText(getCurrentDateFormatted());
         resources = ResourceBundle.getBundle("com/example/cashdrawer/messages", Locale.getDefault());  // Assuming you have the "messages" properties file
@@ -133,47 +122,10 @@ public class MenuController {
         animateNode(HBoxDayNumber);
         animateNode(cashedDollarText);
         animateNode(cashedDollarPerDay);
-
-
-        idColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getId()).asObject());
-        amountLBPColumn.setCellValueFactory(cellData -> new SimpleDoubleProperty(cellData.getValue().getAmountLBP()).asObject());
-        amountUSDColumn.setCellValueFactory(cellData -> new SimpleDoubleProperty(cellData.getValue().getAmountUSD()).asObject());
-        employerColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmployer()));
-        detailsColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDetails()));
-        cashDayColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCashDay()));
-        cashTimeColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getCashTime()));
-
-        // Set up the delete button in the TableView
-        deleteColumn.setCellFactory(param -> new TableCell<CashEntry, Void>() {
-            private final Button deleteButton = new Button("Delete");
-
-            {
-                deleteButton.setOnAction(event -> {
-                    CashEntry entry = getTableRow().getItem();
-                    if (entry != null) {
-                        DatabaseHelper.deleteCashEntryById(entry.getId());
-                        getTableView().getItems().remove(entry);  // Remove the entry from the TableView
-                    }
-                });
-            }
-
-            @Override
-            protected void updateItem(Void item, boolean empty) {
-                super.updateItem(item, empty);
-                if (!empty) {
-                    setGraphic(deleteButton);
-                } else {
-                    setGraphic(null);
-                }
-            }
-        });
-
-        // Fetch data from the database and set it to the TableView
-        ObservableList<CashEntry> data = DatabaseHelper.fetchCashEntriesByDay(getCurrentDay());
-        cashTableView.setItems(data);
+        animateNode(lastVboxContainer);
+//        animateNode(cashTableView);
     }
     public void setData(){
-//        monthlyUSD.setText(DatabaseHelper.getTotalCashByMonth(getCurrentMonth()));//
         dayText.setText(getCurrentDayName());
         dayNumber.setText(getCurrentDateFormatted());
         cashedDollarText.setText("Total Cash Today: "+DatabaseHelper.getTotalCashByDate(getCurrentDateFormatted())+" USD");
@@ -236,15 +188,6 @@ public class MenuController {
         dollarPriceHome.setText("$ = "+props1.getProperty("dollarRate")+" L.L");
     }
 
-    public void changeLanguageToEnglish() {
-        loadLanguage(new Locale("en", "US"));
-    }
-    public void changeLanguageToArabic() {
-        loadLanguage(new Locale("ar", "SA"));
-    }
-    public void changeLanguageToFrench() {
-        loadLanguage(new Locale("fr", "FA"));
-    }
     private void loadLanguage(Locale local){
         resources = ResourceBundle.getBundle("com/example/cashdrawer/messages", local);
         miniMarketTitle.setText(resources.getString("mini_market_title"));
@@ -253,11 +196,8 @@ public class MenuController {
         actionButton2.setText(resources.getString("action_2"));
         firstOption.setText(resources.getString("first_option"));
         secondOption.setText(resources.getString("second_option"));
-        English.setText(resources.getString("item_menu_type_eng"));
-        Arabic.setText(resources.getString("item_menu_type_ar"));
         fileMenu.setText(resources.getString("file_menu"));
         helpMenu.setText("Employer");
-        French.setText(resources.getString("french"));
     }
 
     public void handleFirstOption() {
@@ -412,8 +352,9 @@ public class MenuController {
         cashEntry.getIcons().add(icon);
         cashEntry.setResizable(false);
         cashEntry.setMaximized(false);
-        cashEntry.setWidth(500);  // Set the desired width
-        cashEntry.setHeight(500);
+        cashEntry.setWidth(400);  // Set the desired width
+        cashEntry.setHeight(400);
+//        cashEntry.initStyle(StageStyle.UNDECORATED);
         cashEntry.showAndWait();
 //        refreshUSDLBP();
         setData();
@@ -492,7 +433,7 @@ public class MenuController {
     }
     public void setTableData(){
         idColumn.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().getId()).asObject());
-        amountLBPColumn.setCellValueFactory(cellData -> new SimpleDoubleProperty(cellData.getValue().getAmountLBP()).asObject());
+        amountLBPColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getFormattedAmountLBP()));
         amountUSDColumn.setCellValueFactory(cellData -> new SimpleDoubleProperty(cellData.getValue().getAmountUSD()).asObject());
         employerColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmployer()));
         detailsColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDetails()));
@@ -501,9 +442,16 @@ public class MenuController {
 
         // Set up the delete button in the TableView
         deleteColumn.setCellFactory(param -> new TableCell<CashEntry, Void>() {
-            private final Button deleteButton = new Button("Delete");
+            private final Button deleteButton = new Button();
+            private final Image deleteImage = new Image(getClass().getResource("/com/example/cashdrawer/delete.png").toExternalForm());
+            private final ImageView deleteImageView = new ImageView(deleteImage);
 
             {
+                deleteImageView.setFitHeight(20); // Set the size of the icon
+                deleteImageView.setFitWidth(20);
+                deleteButton.setStyle("-fx-background-color: transparent;");
+                deleteButton.setGraphic(deleteImageView); // Set the image as the button graphic
+
                 deleteButton.setOnAction(event -> {
                     CashEntry entry = getTableRow().getItem();
                     if (entry != null) {
@@ -517,7 +465,7 @@ public class MenuController {
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
                 if (!empty) {
-                    setGraphic(deleteButton);
+                    setGraphic(deleteButton);  // Set the delete button with image in the cell
                 } else {
                     setGraphic(null);
                 }
@@ -527,6 +475,22 @@ public class MenuController {
         // Fetch data from the database and set it to the TableView
         ObservableList<CashEntry> data = DatabaseHelper.fetchCashEntriesByDay(getCurrentDay());
         cashTableView.setItems(data);
+        animateNode(cashTableView);
+    }
+    public void openSearchStage()  {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/cashdrawer/CashSearch.fxml"));
+        StackPane root = null; // Load the FXML
+        try {
+            root = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Scene scene = new Scene(root, 1294, 686); // Stage size smaller than 1300x690
+
+        Stage stage = new Stage();
+        stage.setTitle("Cash Search");
+        stage.setScene(scene);
+        stage.show();
     }
 
 }

@@ -13,18 +13,15 @@
         <HBox fx:id="menuBarContainer">
             <MenuBar fx:id="menuBar" HBox.hgrow="ALWAYS">
                 <Menu text="File" fx:id="fileMenu">
-                    <MenuItem text="First Option" fx:id="firstOption" onAction="#handleFirstOption" />
+                    <MenuItem text="Cash Search" fx:id="SearchMenu" onAction="#openSearchStage" />
                     <MenuItem text="Refresh Application" fx:id="secondOption" onAction="#handleSecondOption" />
+                    <MenuItem text="Exit Application" fx:id="ExitAppMenu" />
                 </Menu>
                 <Menu text="Employer" fx:id="helpMenu">
                     <MenuItem text="Add Employer" fx:id="addEmployer" onAction="#handleAddEmployer" />
                     <MenuItem text="View Employer" fx:id="listEmployer" onAction="#handleOpenEmployerStage" />
                 </Menu>
-                <Menu text="Language">
-                    <MenuItem fx:id="English" onAction="#changeLanguageToEnglish" />
-                    <MenuItem fx:id="Arabic" onAction="#changeLanguageToArabic" />
-                    <MenuItem fx:id="French" onAction="#changeLanguageToFrench" />
-                </Menu>
+
                 <Menu text="setting">
                     <MenuItem fx:id="dollarRate" text="change Dollar rate" onAction="#openChangeDollarStage" />
                 </Menu>
@@ -37,7 +34,7 @@
                 <VBox fx:id="leftOne"
                       prefWidth="350"
                       VBox.vgrow="ALWAYS"
-                      style="-fx-background-color: linear-gradient(to bottom, #87CEEB, #00BFFF);
+                      style="-fx-background-color: linear-gradient(to bottom, #dddddd, #bbbbbb);
                              -fx-background-radius: 15;
                              -fx-padding: 15;
                              -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 10, 0, 0, 4);">
@@ -55,13 +52,13 @@
                     <HBox style="-fx-padding: 0 0 0 0;">
                         <HBox fx:id="dollarPriceLayout"
                               style="-fx-background-radius: 15;
-                                     -fx-background-color: rgba(0, 128, 0, 0.6);
+                                     -fx-background-color: #f0f0f0;
                                      -fx-padding: 8 15;
                                      -fx-alignment: center;
                                      -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);">
                             <Text fx:id="dollarPriceHome"
                                   style="-fx-font-weight: bold;
-                                         -fx-fill: white;
+                                         -fx-fill: black;
                                          -fx-font-size: 20px;"/>
                         </HBox>
 
@@ -69,12 +66,13 @@
                         <VBox style="-fx-padding: 0 0 0 20; -fx-spacing: 10;">
                             <HBox fx:id="HBoxDayText"
                                   style="-fx-background-radius: 15;
-                                         -fx-background-color: rgba(0, 128, 0, 0.6);
+                                         -fx-background-color: #f0f0f0;
                                          -fx-padding: 8 15;
-                                         -fx-alignment: center;">
+                                         -fx-alignment: center;
+-fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);">
                                 <Text fx:id="dayText"
                                       style="-fx-font-weight: bold;
-                                             -fx-fill: white;
+                                             -fx-fill: black;
                                              -fx-font-size: 20px;">
                                     Wednesday
                                 </Text>
@@ -82,12 +80,13 @@
 
                             <HBox fx:id="HBoxDayNumber"
                                   style="-fx-background-radius: 15;
-                         -fx-background-color: rgba(0, 128, 0, 0.6);
+                         -fx-background-color: #f0f0f0;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);
                          -fx-padding: 8 15;
                          -fx-alignment: center;">
                                 <Text fx:id="dayNumber"
                                       style="-fx-font-weight: bold;
-                             -fx-fill: white;
+                             -fx-fill: black;
                              -fx-font-size: 20px;"/>
                             </HBox>
                         </VBox>
@@ -97,13 +96,14 @@
                     <HBox style="-fx-padding: 20 0 25 5" alignment="CENTER">
                         <HBox fx:id="cashedDollarPerDay"
                               style="-fx-background-radius: 15;
-                     -fx-background-color: rgba(0, 128, 0, 0.6);
+                     -fx-background-color: #f0f0f0;
                      -fx-padding: 8 15;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);
                      -fx-alignment: center;"
                               maxWidth="100">
                             <Text fx:id="cashedDollarText"
                                   style="-fx-font-weight: bold;
-                         -fx-fill: white;
+                         -fx-fill: black;
                          -fx-font-size: 20px;"/>
                         </HBox>
                     </HBox>
@@ -111,43 +111,44 @@
                     <HBox style="-fx-padding: 0 0 0 0" alignment="CENTER">
                         <HBox fx:id="cashedDollarPerDayLBP"
                               style="-fx-background-radius: 15;
-                     -fx-background-color: rgba(0, 128, 0, 0.6);
+                     -fx-background-color: #f0f0f0;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);
                      -fx-padding: 8 30;
                      -fx-alignment: center;">
                             <Text fx:id="cashedDollarTextLBP"
                                   style="-fx-font-weight: bold;
-                         -fx-fill: white;
+                         -fx-fill: black;
                          -fx-font-size: 20px;"/>
                         </HBox>
                     </HBox>
 
-                    <VBox alignment="CENTER" spacing="10" style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-padding: 20 0 0 0;">
-                        <VBox alignment="CENTER" spacing="10" style="-fx-background-radius: 15; -fx-border-radius: 15;  -fx-border-width: 2; -fx-padding: 10; -fx-margin:10 0;-fx-background-color: rgba(0, 128, 0, 0.6)">
+                    <VBox fx:id="lastVboxContainer" alignment="CENTER" spacing="10" style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-padding: 20 0 0 0;">
+                        <VBox alignment="CENTER" spacing="10" style="-fx-background-radius: 15; -fx-border-radius: 15;  -fx-border-width: 2; -fx-padding: 10; -fx-margin:10 0;-fx-background-color: #f0f0f0;-fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 6, 0, 0, 3);">
 
                             <!-- Title -->
-                            <Text style="-fx-font-weight: bold; -fx-font-size: 20px;-fx-fill: white;">Total for this month</Text>
+                            <Text style="-fx-font-weight: bold; -fx-font-size: 20px;-fx-fill: black;">Total for this month</Text>
 
                             <!-- Table Layout using VBox and HBox -->
                             <VBox spacing="5" alignment="CENTER" style="-fx-padding: 10 0">
 
                                 <!-- Header Row -->
-                                <HBox spacing="80" alignment="CENTER" style="-fx-border-color: white; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 5;">
+                                <HBox spacing="80" alignment="CENTER" style="-fx-border-color: #bbbbbb; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 5;">
                                     <HBox alignment="CENTER" >
 
-                                        <Text text="LBP" style="-fx-font-weight: bold; -fx-font-size: 16px;-fx-fill: white;"/>
+                                        <Text text="LBP" style="-fx-font-weight: bold; -fx-font-size: 16px;-fx-fill: black;"/>
                                     </HBox>
                                     <HBox alignment="CENTER" >
-                                        <Text text="USD" style="-fx-font-weight: bold; -fx-font-size: 16px;-fx-fill: white;"/>
+                                        <Text text="USD" style="-fx-font-weight: bold; -fx-font-size: 16px;-fx-fill: black;"/>
                                     </HBox>
 
                                 </HBox>
 
                                 <!-- Values Row -->
-                                <HBox spacing="20" alignment="CENTER" style="-fx-border-color: white; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 5;">
-                                    <Text fx:id="monthlyLBP" style="-fx-font-size: 16px;-fx-fill: white;">
+                                <HBox spacing="20" alignment="CENTER" style="-fx-border-color: #bbbbbb; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 5;">
+                                    <Text fx:id="monthlyLBP" style="-fx-font-size: 16px;-fx-fill: black;">
 
                                     </Text>
-                                    <Text fx:id="monthlyUSD"  style="-fx-font-size: 16px;-fx-fill: white;">
+                                    <Text fx:id="monthlyUSD"  style="-fx-font-size: 16px;-fx-fill: black;">
 
                                     </Text>
                                 </HBox>
@@ -162,15 +163,12 @@
 
                         <HBox spacing="10" style="-fx-alignment: center-right; -fx-padding: 5;">
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Button text="+" fx:id="button" onAction="#handleCashEntryAdd"
-                                    style="-fx-background-color: linear-gradient(to right, #4CAF50, #2E7D32);
-                                           -fx-text-fill: white;
-                                           -fx-font-size: 24px;
-                                           -fx-pref-width: 40px;
-                                           -fx-pref-height: 40px;
-                                           -fx-background-radius: 25px;
-                                           -fx-font-weight: bold;
-                                           -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0.5, 2, 2);"/>
+                            <Button fx:id="buttonAddEntry" onAction="#handleCashEntryAdd"
+                                    style="-fx-background-color: transparent;
+                   -fx-pref-width: 40px;
+                   -fx-pref-height: 40px;
+                   -fx-background-radius: 25px;
+                   -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0.5, 2, 2);"/>
                         </HBox>
                     </VBox>
                 </VBox>

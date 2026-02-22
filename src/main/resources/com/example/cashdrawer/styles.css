@@ -1,72 +1,66 @@
-/* 🌟 Apply Glassmorphism to the main container */
-#rightVBox {
-    -fx-background-color: rgba(135, 206, 235, 0.4); /* Sky Blue with Transparency */
-    -fx-background-radius: 15;
-    -fx-padding: 15;
-    -fx-border-radius: 15;
-    -fx-border-color: rgba(255, 255, 255, 0.3); /* Subtle Border */
-    -fx-border-width: 2;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 5);
-    -fx-backdrop-filter: blur(10px); /* Glass Effect */
+/* 🌟 Apply Simple Glassmorphism to the main container */
+* {
+    -fx-font-family: "JetBrains Mono", monospace;
 }
 
-/* 🌟 TableView with Neumorphism */
-#cashTableView {
-    -fx-background-color: rgba(255, 255, 255, 0.7); /* Glass effect */
+#rightVBox {
+    -fx-background-color: linear-gradient(to bottom, #dddddd, #bbbbbb);
+    /*-fx-background-color: rgba(240, 240, 240, 0.3); /* Light Gray with Transparency */
     -fx-background-radius: 10;
+    -fx-padding: 10;
     -fx-border-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.2); /* Subtle Border */
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 2, 2);
+}
+
+/* 🌟 TableView */
+#cashTableView {
+    -fx-background-color: rgba(255, 255, 255, 0.7); /* Light Glass Effect */
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
     -fx-border-color: rgba(0, 0, 0, 0.1);
     -fx-border-width: 1;
     -fx-padding: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 2, 2);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 8, 0, 2, 2);
 }
 
 /* 🌟 Table Columns */
 .table-column {
-    -fx-font-weight: bold;
     -fx-font-size: 14px;
     -fx-alignment: center;
-    -fx-background-color: linear-gradient(to right, #5dade2, #2980b9); /* Cool Gradient */
-    -fx-text-fill: white;
-    -fx-border-radius: 8;
-    -fx-padding: 5;
+    -fx-background-color: #f0f0f0; /* Light Gray */
+    -fx-text-fill: #333333; /* Dark Gray */
 }
 
 /* 🌟 Table Header Styling */
 .table-view .column-header-background {
-    -fx-background-color: #34495e;
+    -fx-background-color: #e0e0e0; /* Light Gray */
 }
 
 .table-view .column-header {
-    -fx-text-fill: white;
-    -fx-font-size: 16px;
+    -fx-text-fill: #333333; /* Dark Gray */
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
+    -fx-background-color: #e0e0e0; /* Same color as delete button */
 }
 
 /* 🌟 Table Rows - Hover Effect */
-.table-row-cell {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
-}
-
 .table-row-cell:hover {
-    -fx-background-color: rgba(0, 191, 255, 0.3);
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
+    -fx-background-color: rgba(220, 220, 220, 0.5); /* Light Hover */
 }
 
 /* 🌟 Delete Column Button */
 #deleteColumn {
-    -fx-background-color: #e74c3c;
-    -fx-text-fill: white;
+    /*-fx-background-color: #e0e0e0; /* Light Gray */
+    fx-background-color: transparent;
+    -fx-text-fill: #333333;
     -fx-font-weight: bold;
     -fx-border-radius: 5;
     -fx-padding: 5;
-    -fx-effect: dropshadow(gaussian, rgba(255, 0, 0, 0.4), 10, 0, 0, 3);
 }
 
 /* 🌟 Delete Column Button Hover Effect */
 #deleteColumn:hover {
-    -fx-background-color: #c0392b;
-    -fx-effect: dropshadow(gaussian, rgba(255, 0, 0, 0.6), 15, 0, 0, 5);
+    -fx-background-color: #d4d4d4; /* Slightly Darker Gray */
 }

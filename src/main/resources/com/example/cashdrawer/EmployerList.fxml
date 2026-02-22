@@ -6,7 +6,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.cashdrawer.EmployerListController"
-      spacing="10" style="-fx-background-color: linear-gradient(to bottom, #ecf0f3, #d1d9e6); -fx-padding: 15;-fx-background-radius: 15;">
+      spacing="10" style="-fx-background-color: rgba(255, 255, 255, 0.4); -fx-padding: 15;-fx-background-radius: 15;">
 
     <!-- Title Bar -->
     <StackPane>

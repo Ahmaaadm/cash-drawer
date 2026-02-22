@@ -1,5 +1,7 @@
 package com.example.cashdrawer;
 
+import java.text.DecimalFormat;
+
 public class CashEntry {
     private int id;
     private double amountLBP;
@@ -8,6 +10,10 @@ public class CashEntry {
     private String details;
     private String cashDay;
     private String cashTime;
+
+    // Decimal format for proper number formatting
+    private static final DecimalFormat LBP_FORMAT = new DecimalFormat("#,###");
+    private static final DecimalFormat USD_FORMAT = new DecimalFormat("#,##0.00"); // Ensures 2 decimal places
 
     public CashEntry(int id, double amountLBP, double amountUSD, String employer, String details, String cashDay, String cashTime) {
         this.id = id;
@@ -46,5 +52,14 @@ public class CashEntry {
 
     public String getCashTime() {
         return cashTime;
+    }
+
+    // Formatted getters for TableView
+    public String getFormattedAmountLBP() {
+        return LBP_FORMAT.format(amountLBP);
+    }
+
+    public String getFormattedAmountUSD() {
+        return USD_FORMAT.format(amountUSD);
     }
 }

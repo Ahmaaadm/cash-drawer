@@ -34,99 +34,170 @@ public class ExchangingController {
     private ImageView icon;
     @FXML
     private Button cancelButton;
-
-    public void initialize(){
-
-        Image miniDollarIcon = new Image(getClass().getResource("/com/example/cashdrawer/dollar-sign.png").toExternalForm());
-        icon.setImage(miniDollarIcon);
-        Properties props1 = new Properties();
-        FileInputStream fis1 = null;
+    public void initialize() {
         try {
-            fis1 = new FileInputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties");
-        } catch (FileNotFoundException ex) {
-            throw new RuntimeException(ex);
-        }
-        try {
-            props1.load(fis1);
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
-        try {
-            fis1.close();
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
-        descriptionLabel.setText("Current Rate is : "+props1.getProperty("dollarRate")+" L.L");
+            // Load the mini dollar icon
+            Image miniDollarIcon = new Image(getClass().getResource("/com/example/cashdrawer/dollar-sign.png").toExternalForm());
+            icon.setImage(miniDollarIcon);
 
-//        resources = ResourceBundle.getBundle("com/example/cashdrawer/dollarRate", Locale.getDefault());  // Assuming you have the "messages" properties file
-//
-//        descriptionLabel.setText("Current Rate is : "+resources.getString("dollarRate")+" L.L");
-
-        saveButton.setDisable(textInput.getText().trim().isEmpty());
-
-        // Listener to enable/disable Save button based on text field content
-        textInput.textProperty().addListener((observable, oldValue, newValue) -> {
-            saveButton.setDisable(newValue.trim().isEmpty());
-        });
-
-        cancelButton.setOnAction(e-> {
-            Stage stage = (Stage) cancelButton.getScene().getWindow();
-            stage.setOnShown(event -> {
-
-            });
-            stage.close();
-        });
-
-        saveButton.setOnAction(e -> {
-            String userNewDollarRate = textInput.getText();
-            if(isValidNumber(userNewDollarRate)){
-                System.out.println("true text");
-                Properties props = new Properties();
-                FileInputStream fis = null;
-                try {
-                    fis = new FileInputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties");
-                } catch (FileNotFoundException ex) {
-                    throw new RuntimeException(ex);
-                }
-                try {
-                    props.load(fis);
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                }
-                try {
-                    fis.close();
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                }
-                props.setProperty("dollarRate", userNewDollarRate);
-                descriptionLabel.setText("Current Rate is : "+props.getProperty("dollarRate")+" L.L");
-
-                FileOutputStream fos = null;
-                try {
-                    fos = new FileOutputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties");
-                } catch (FileNotFoundException ex) {
-                    throw new RuntimeException(ex);
-                }
-                try {
-                    props.store(fos, "Your comments");
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                }
-                try {
-                    fos.close();
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                }
-                Stage stage = (Stage) cancelButton.getScene().getWindow();
-                finalResponseStage(1,"dollar Rate Changed Succesfully",stage);
-            }else {
-                Stage stage = (Stage) cancelButton.getScene().getWindow();
-                finalResponseStage(0,"dollar Rate cannot change because is contain letter",stage);
-//                showErrorStage(stage);
+            // Load the dollar rate from properties file
+            Properties props1 = new Properties();
+            try (FileInputStream fis1 = new FileInputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties")) {
+                props1.load(fis1);
+                descriptionLabel.setText("Current Rate is: " + props1.getProperty("dollarRate") + " L.L");
+            } catch (FileNotFoundException ex) {
+                throw new RuntimeException("Properties file not found: " + ex.getMessage(), ex);
+            } catch (IOException ex) {
+                throw new RuntimeException("Error loading properties file: " + ex.getMessage(), ex);
             }
 
-        });
+            // Enable/disable Save button based on text field content
+            saveButton.setDisable(textInput.getText().trim().isEmpty());
+            textInput.textProperty().addListener((observable, oldValue, newValue) -> {
+                saveButton.setDisable(newValue.trim().isEmpty());
+            });
+
+            // Cancel button action
+            cancelButton.setOnAction(e -> {
+                Stage stage = (Stage) cancelButton.getScene().getWindow();
+                stage.close();
+            });
+
+            // Save button action
+            saveButton.setOnAction(e -> {
+                String userNewDollarRate = textInput.getText().trim();
+                try {
+                    // Validate if the input is a valid number
+                    double rate = Double.parseDouble(userNewDollarRate);
+
+                    // Load the properties file
+                    Properties props = new Properties();
+                    try (FileInputStream fis = new FileInputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties")) {
+                        props.load(fis);
+                    }
+
+                    // Update the dollar rate
+                    props.setProperty("dollarRate", userNewDollarRate);
+
+                    // Save the updated properties to the file
+                    try (FileOutputStream fos = new FileOutputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties")) {
+                        props.store(fos, "Updated dollar rate");
+                    }
+
+                    // Update the UI and show success message
+                    descriptionLabel.setText("Current Rate is: " + props.getProperty("dollarRate") + " L.L");
+                    Stage stage = (Stage) cancelButton.getScene().getWindow();
+                    finalResponseStage(1, "Dollar rate changed successfully", stage);
+                } catch (NumberFormatException ex) {
+                    // Show error message if the input is invalid
+                    Stage stage = (Stage) cancelButton.getScene().getWindow();
+                    finalResponseStage(0, "Rate must be a number", stage);
+                } catch (FileNotFoundException ex) {
+                    throw new RuntimeException("Properties file not found: " + ex.getMessage(), ex);
+                } catch (IOException ex) {
+                    throw new RuntimeException("Error saving properties file: " + ex.getMessage(), ex);
+                }
+            });
+
+        } catch (Exception ex) {
+            // Handle any unexpected errors
+            System.err.println("An unexpected error occurred during initialization: " + ex.getMessage());
+            ex.printStackTrace();
+        }
     }
+
+//    public void initialize(){
+//
+//        Image miniDollarIcon = new Image(getClass().getResource("/com/example/cashdrawer/dollar-sign.png").toExternalForm());
+//        icon.setImage(miniDollarIcon);
+//        Properties props1 = new Properties();
+//        FileInputStream fis1 = null;
+//        try {
+//            fis1 = new FileInputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties");
+//        } catch (FileNotFoundException ex) {
+//            throw new RuntimeException(ex);
+//        }
+//        try {
+//            props1.load(fis1);
+//        } catch (IOException ex) {
+//            throw new RuntimeException(ex);
+//        }
+//        try {
+//            fis1.close();
+//        } catch (IOException ex) {
+//            throw new RuntimeException(ex);
+//        }
+//        descriptionLabel.setText("Current Rate is : "+props1.getProperty("dollarRate")+" L.L");
+//
+////        resources = ResourceBundle.getBundle("com/example/cashdrawer/dollarRate", Locale.getDefault());  // Assuming you have the "messages" properties file
+////
+////        descriptionLabel.setText("Current Rate is : "+resources.getString("dollarRate")+" L.L");
+//
+//        saveButton.setDisable(textInput.getText().trim().isEmpty());
+//
+//        // Listener to enable/disable Save button based on text field content
+//        textInput.textProperty().addListener((observable, oldValue, newValue) -> {
+//            saveButton.setDisable(newValue.trim().isEmpty());
+//        });
+//
+//        cancelButton.setOnAction(e-> {
+//            Stage stage = (Stage) cancelButton.getScene().getWindow();
+//            stage.setOnShown(event -> {
+//
+//            });
+//            stage.close();
+//        });
+//
+//        saveButton.setOnAction(e -> {
+//            String userNewDollarRate = textInput.getText();
+//            if(isValidNumber(userNewDollarRate)){
+//                System.out.println("true text");
+//                Properties props = new Properties();
+//                FileInputStream fis = null;
+//                try {
+//                    fis = new FileInputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties");
+//                } catch (FileNotFoundException ex) {
+//                    throw new RuntimeException(ex);
+//                }
+//                try {
+//                    props.load(fis);
+//                } catch (IOException ex) {
+//                    throw new RuntimeException(ex);
+//                }
+//                try {
+//                    fis.close();
+//                } catch (IOException ex) {
+//                    throw new RuntimeException(ex);
+//                }
+//                props.setProperty("dollarRate", userNewDollarRate);
+//                descriptionLabel.setText("Current Rate is : "+props.getProperty("dollarRate")+" L.L");
+//
+//                FileOutputStream fos = null;
+//                try {
+//                    fos = new FileOutputStream("src/main/resources/com/example/cashdrawer/dollarRate.properties");
+//                } catch (FileNotFoundException ex) {
+//                    throw new RuntimeException(ex);
+//                }
+//                try {
+//                    props.store(fos, "Your comments");
+//                } catch (IOException ex) {
+//                    throw new RuntimeException(ex);
+//                }
+//                try {
+//                    fos.close();
+//                } catch (IOException ex) {
+//                    throw new RuntimeException(ex);
+//                }
+//                Stage stage = (Stage) cancelButton.getScene().getWindow();
+//                finalResponseStage(1,"dollar Rate Changed Succesfully",stage);
+//            }else {
+//                Stage stage = (Stage) cancelButton.getScene().getWindow();
+//                finalResponseStage(0,"dollar Rate cannot change because is contain letter",stage);
+////                showErrorStage(stage);
+//            }
+//
+//        });
+//    }
 
     public static boolean isValidNumber(String input) {
         // Regular expression to match numeric values, including decimal numbers and negative values
@@ -169,8 +240,15 @@ public class ExchangingController {
         // Create "Done" button
         Button doneButton = new Button("Done");
         doneButton.setOnAction(event -> {
-            finalStage.close();
-            parentStage.close();
+            if(i == 0){
+                finalStage.close();
+            }
+            else{
+                finalStage.close();
+                parentStage.close();
+            }
+//            finalStage.close();
+//            parentStage.close();
         }); // Close window when clicked
 
         // Layout setup

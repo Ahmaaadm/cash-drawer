@@ -6,7 +6,7 @@
 <?import javafx.scene.text.Text?>
 
 <VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cashdrawer.empoyerController"
-      alignment="TOP_CENTER" spacing="15" style="-fx-padding: 20; -fx-background-color: linear-gradient(to bottom, #ecf0f3, #d1d9e6);">
+      alignment="TOP_CENTER" spacing="15" style="-fx-padding: 20; -fx-background-color: rgba(255, 255, 255, 0.4);">
 
     <!-- Title Bar -->
     <HBox alignment="CENTER" style="-fx-padding: 10; -fx-background-color: rgba(255, 255, 255, 0.3); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0.5, 3, 3);">
